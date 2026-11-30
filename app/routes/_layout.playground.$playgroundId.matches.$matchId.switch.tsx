@@ -27,6 +27,7 @@ import {
 } from '~/components/ui/select'
 import { prisma } from '~/db.server'
 import { getDayLabel, getTimeSlots } from '~/lib/utils'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -82,6 +83,7 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	invariant(params.matchId, 'matchId is required')
 

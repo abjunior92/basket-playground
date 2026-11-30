@@ -7,9 +7,11 @@ import {
 	getTeamsPerGroupLimit,
 	TOURNAMENT_FORMAT_LABELS,
 } from '~/lib/tournament-format'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.teamId, 'teamId is required')
 	invariant(params.groupId, 'groupId is required')
 	invariant(params.playgroundId, 'playgroundId is required')

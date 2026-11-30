@@ -52,7 +52,7 @@ export default function LoginPage() {
 	const actionData = useActionData<typeof action>()
 	const navigation = useNavigation()
 	return (
-		<div className="flex h-screen flex-col items-center justify-center space-y-4">
+		<div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-8">
 			<h1 className="text-2xl font-bold">Login</h1>
 			<Form method="post" className="flex flex-col space-y-4">
 				<label htmlFor="email">

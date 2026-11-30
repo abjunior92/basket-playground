@@ -41,6 +41,7 @@ import {
 	resolveTournamentFormat,
 } from '~/lib/tournament-format'
 import { cn } from '~/lib/utils'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -61,6 +62,7 @@ export const loader = async () => {
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	const formData = await request.formData()
 	const intent = formData.get('intent') as string
 	const name = formData.get('name') as string
