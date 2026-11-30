@@ -21,6 +21,7 @@ import Header from '~/components/Header'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs'
 import { prisma } from '~/db.server'
 import { getTimeSlots } from '~/lib/utils'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -62,6 +63,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	invariant(params.matchId, 'matchId is required')
 	const formData = await request.formData()

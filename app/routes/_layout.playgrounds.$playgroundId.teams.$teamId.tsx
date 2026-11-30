@@ -73,6 +73,7 @@ import {
 	playerSizesMap,
 	playerSizesTransform,
 } from '~/lib/types'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -99,6 +100,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 const MAX_PLAYERS_PER_TEAM = 6
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	invariant(params.teamId, 'teamId is required')
 	const formData = await request.formData()

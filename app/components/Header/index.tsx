@@ -29,7 +29,11 @@ const Header = ({
 			<div className="flex w-full items-center space-x-2">
 				<Button asChild variant={'ghost'} size={'icon'}>
 					{backLink && (
-						<Link to={backLink} className="hover:text-blue-500">
+						<Link
+							to={backLink}
+							aria-label="Torna indietro"
+							className="hover:text-blue-500"
+						>
 							<ChevronLeft className="h-5 w-5" />
 						</Link>
 					)}

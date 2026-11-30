@@ -53,6 +53,7 @@ import {
 	TOURNAMENT_FORMAT_LABELS,
 } from '~/lib/tournament-format'
 import { cn } from '~/lib/utils'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -99,6 +100,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	invariant(params.groupId, 'groupId is required')
 	const formData = await request.formData()

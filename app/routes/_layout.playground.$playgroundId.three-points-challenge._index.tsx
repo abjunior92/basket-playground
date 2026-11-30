@@ -38,6 +38,7 @@ import {
 } from '~/components/ui/table'
 import { prisma } from '~/db.server'
 import { useToast } from '~/hooks/use-toast'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -61,6 +62,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	const formData = await request.formData()
 	const intent = formData.get('intent') as string

@@ -26,6 +26,7 @@ import {
 import { prisma } from '~/db.server'
 import { colorGroupClasses } from '~/lib/types'
 import { cn, getDayLabel, getTimeSlots } from '~/lib/utils'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const meta: MetaFunction = () => {
@@ -75,6 +76,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 }
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	const formData = await request.formData()
 	const day = Number(formData.get('day') as string)

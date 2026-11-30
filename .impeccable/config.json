@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T09:26:26.784Z",
+        "reason": "User asked to self-host the existing Inter font instead of loading it from Google."
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "app/routes/_layout.playground.$playgroundId.playoff._index.tsx"
+        ],
+        "createdAt": "2026-11-30T09:27:44.809Z",
+        "reason": "Pre-existing playoff palette. This edit only repairs an import broken while adding the admin session check."
+      }
+    ]
+  }
+}

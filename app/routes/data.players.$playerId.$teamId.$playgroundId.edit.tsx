@@ -2,9 +2,11 @@ import { type Level, type Sizes } from '@prisma/client'
 import { json, type ActionFunctionArgs } from '@remix-run/node'
 import invariant from 'tiny-invariant'
 import { prisma } from '~/db.server'
+import { checkUserIsLoggedIn } from '~/utils/helpers'
 
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
+	await checkUserIsLoggedIn(request)
 	invariant(params.playgroundId, 'playgroundId is required')
 	invariant(params.playerId, 'playerId is required')
 	invariant(params.teamId, 'teamId is required')
